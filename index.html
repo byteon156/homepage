@@ -1,0 +1,874 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Byteon GmbH – Software Development & Licensing</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Byteon GmbH develops, licenses and operates tailor-made software solutions and digital products from Zug, Switzerland." />
+  <style>
+    :root {
+      --bg: #050816;
+      --bg-alt: #0b1020;
+      --card: #111827;
+      --accent: #3b82f6;
+      --accent-soft: rgba(59, 130, 246, 0.1);
+      --text: #e5e7eb;
+      --muted: #9ca3af;
+      --border: #1f2937;
+      --radius-lg: 16px;
+      --radius-xl: 24px;
+      --shadow-soft: 0 18px 45px rgba(15, 23, 42, 0.65);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top, #111827 0, #020617 45%, #020617 100%);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 0;
+      margin: 0;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .page {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 24px 16px 64px;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 40px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 12px;
+      background: conic-gradient(from 180deg, #3b82f6, #22c55e, #06b6d4, #6366f1, #3b82f6);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .logo-mark::after {
+      content: "";
+      position: absolute;
+      inset: 4px;
+      border-radius: 10px;
+      background: #020617;
+    }
+
+    .logo-text-main {
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      font-size: 1.05rem;
+    }
+
+    .logo-text-sub {
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    nav a {
+      padding: 6px 0;
+    }
+
+    nav a:hover {
+      color: var(--text);
+    }
+
+    .nav-cta {
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      color: #e5e7eb;
+    }
+
+    .nav-cta:hover {
+      border-color: var(--accent);
+      color: #f9fafb;
+    }
+
+    /* Hero */
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+      gap: 36px;
+      align-items: center;
+      margin-bottom: 56px;
+    }
+
+    .hero-kicker {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .hero-kicker-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--accent);
+    }
+
+    .hero h1 {
+      margin-top: 12px;
+      font-size: clamp(2.15rem, 4vw, 2.9rem);
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+    }
+
+    .hero h1 strong {
+      color: #f9fafb;
+    }
+
+    .hero-sub {
+      margin-top: 14px;
+      font-size: 0.98rem;
+      color: var(--muted);
+      max-width: 32rem;
+    }
+
+    .hero-badges {
+      margin-top: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.75rem;
+    }
+
+    .hero-badge {
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      color: var(--muted);
+      background: rgba(15, 23, 42, 0.7);
+    }
+
+    .hero-cta-row {
+      margin-top: 22px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #2563eb, #4f46e5);
+      color: #f9fafb;
+      padding: 11px 20px;
+      border-radius: 999px;
+      border: none;
+      font-size: 0.95rem;
+      font-weight: 500;
+      cursor: pointer;
+      box-shadow: 0 12px 30px rgba(37, 99, 235, 0.4);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 16px 40px rgba(37, 99, 235, 0.45);
+    }
+
+    .btn-secondary {
+      background: rgba(15, 23, 42, 0.85);
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      padding: 10px 18px;
+      font-size: 0.9rem;
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--accent);
+      color: #e5e7eb;
+    }
+
+    .hero-note {
+      margin-top: 10px;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .hero-panel {
+      background: radial-gradient(circle at top left, #1e293b 0, #020617 55%);
+      border-radius: var(--radius-xl);
+      padding: 18px 18px 20px;
+      border: 1px solid rgba(31, 41, 55, 0.95);
+      box-shadow: var(--shadow-soft);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-panel::before {
+      content: "";
+      position: absolute;
+      width: 200px;
+      height: 200px;
+      background: radial-gradient(circle, rgba(59, 130, 246, 0.37), transparent 60%);
+      top: -100px;
+      right: -40px;
+      opacity: 0.7;
+    }
+
+    .hero-panel-header {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 16px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-panel-title {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: var(--muted);
+    }
+
+    .hero-panel-pill {
+      font-size: 0.75rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.42);
+      color: #e5e7eb;
+    }
+
+    .hero-panel-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-card {
+      background: rgba(15, 23, 42, 0.96);
+      border-radius: 14px;
+      border: 1px solid rgba(31, 41, 55, 0.9);
+      padding: 10px 11px;
+      font-size: 0.82rem;
+    }
+
+    .hero-card-label {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .hero-card-main {
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+
+    .hero-card-sub {
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .hero-panel-footer {
+      margin-top: 14px;
+      font-size: 0.76rem;
+      color: var(--muted);
+      position: relative;
+      z-index: 1;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .pill-mini {
+      padding: 4px 8px;
+      border-radius: 999px;
+      border: 1px dashed rgba(148, 163, 184, 0.5);
+      font-size: 0.72rem;
+    }
+
+    /* Sections */
+
+    section {
+      margin-bottom: 52px;
+    }
+
+    .section-label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .section-header h2 {
+      font-size: 1.4rem;
+      letter-spacing: -0.02em;
+    }
+
+    .section-header p {
+      font-size: 0.9rem;
+      color: var(--muted);
+      max-width: 32rem;
+    }
+
+    /* Cards / grids */
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: var(--radius-lg);
+      padding: 16px 16px 18px;
+      border: 1px solid var(--border);
+      box-shadow: 0 14px 35px rgba(15, 23, 42, 0.7);
+      font-size: 0.9rem;
+    }
+
+    .card-title {
+      font-size: 1rem;
+      font-weight: 500;
+      margin-bottom: 6px;
+    }
+
+    .card-tag {
+      display: inline-block;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .card ul {
+      margin-top: 8px;
+      padding-left: 18px;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    .card ul li {
+      margin-bottom: 4px;
+    }
+
+    /* Process */
+
+    .process {
+      border-radius: var(--radius-lg);
+      padding: 16px 16px 18px;
+      background: radial-gradient(circle at top left, #111827 0, #020617 55%);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .process-steps {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+      font-size: 0.86rem;
+    }
+
+    .step-num {
+      font-size: 0.78rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      margin-bottom: 6px;
+    }
+
+    .step-title {
+      font-size: 0.96rem;
+      margin-bottom: 4px;
+    }
+
+    /* About */
+
+    .about {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+      gap: 20px;
+    }
+
+    .about-facts {
+      font-size: 0.86rem;
+      background: var(--bg-alt);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border);
+      padding: 14px 14px 16px;
+    }
+
+    .facts-list {
+      list-style: none;
+      padding: 0;
+      margin: 8px 0 0;
+    }
+
+    .facts-list li {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 4px 0;
+      border-bottom: 1px dashed rgba(55, 65, 81, 0.9);
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .facts-list li span:first-child {
+      color: #9ca3af;
+    }
+
+    .facts-list li:last-child {
+      border-bottom: none;
+    }
+
+    /* Contact */
+
+    .contact {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.9fr);
+      gap: 24px;
+    }
+
+    form {
+      display: grid;
+      gap: 12px;
+      font-size: 0.88rem;
+    }
+
+    label {
+      display: block;
+      font-size: 0.8rem;
+      margin-bottom: 4px;
+      color: var(--muted);
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: 1px solid #1f2937;
+      background: #020617;
+      color: var(--text);
+      font-size: 0.9rem;
+    }
+
+    textarea {
+      min-height: 110px;
+      resize: vertical;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px rgba(59, 130, 246, 0.3);
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .contact-info {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .contact-info strong {
+      color: var(--text);
+    }
+
+    .contact-box {
+      background: var(--bg-alt);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border);
+      padding: 14px 14px 16px;
+      margin-top: 10px;
+      font-size: 0.86rem;
+    }
+
+    footer {
+      margin-top: 32px;
+      padding-top: 18px;
+      border-top: 1px solid #111827;
+      font-size: 0.78rem;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    footer a {
+      color: var(--muted);
+    }
+
+    footer a:hover {
+      color: var(--text);
+    }
+
+    /* Responsive */
+
+    @media (max-width: 900px) {
+      .hero {
+        grid-template-columns: 1fr;
+      }
+      .hero-panel {
+        order: -1;
+      }
+      .grid-3 {
+        grid-template-columns: 1fr;
+      }
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+      .process-steps {
+        grid-template-columns: 1fr 1fr;
+      }
+      .about {
+        grid-template-columns: 1fr;
+      }
+      .contact {
+        grid-template-columns: 1fr;
+      }
+      header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+      }
+      nav {
+        width: 100%;
+        justify-content: flex-start;
+        flex-wrap: wrap;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .page {
+        padding-inline: 14px;
+      }
+      .process-steps {
+        grid-template-columns: 1fr;
+      }
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <div class="logo">
+        <div class="logo-mark"></div>
+        <div>
+          <div class="logo-text-main">Byteon GmbH</div>
+          <div class="logo-text-sub">Software Development & Licensing · Zug</div>
+        </div>
+      </div>
+      <nav>
+        <a href="#services">Services</a>
+        <a href="#solutions">Solutions</a>
+        <a href="#process">Process</a>
+        <a href="#about">About</a>
+        <a href="#contact" class="nav-cta">Contact</a>
+      </nav>
+    </header>
+
+    <main>
+      <!-- Hero -->
+      <section class="hero">
+        <div>
+          <div class="hero-kicker">
+            <span class="hero-kicker-dot"></span>
+            Tailored software from Switzerland
+          </div>
+          <h1>
+            Ship <strong>better software</strong><br />
+            and license it with confidence.
+          </h1>
+          <p class="hero-sub">
+            Byteon GmbH develops, licenses and operates tailor-made software solutions and digital products – from secure backend platforms
+            to data-driven automation – so you can focus on your core business.
+          </p>
+
+          <div class="hero-badges">
+            <span class="hero-badge">Based in Zug, Switzerland</span>
+            <span class="hero-badge">Software development & licensing</span>
+            <span class="hero-badge">Architecture · Security · Automation</span>
+          </div>
+
+          <div class="hero-cta-row">
+            <button class="btn-primary" onclick="document.getElementById('contact').scrollIntoView({ behavior: 'smooth' })">
+              Book a free consultation
+            </button>
+          </div>
+          <div class="hero-note">
+            Typical response time: under 1 business day.
+          </div>
+        </div>
+
+      </section>
+
+      <!-- Services -->
+      <section id="services">
+        <div class="section-label">Services</div>
+        <div class="section-header">
+          <h2>What we do</h2>
+          <p>
+            We design and build software solutions, license reusable components, and support your teams with consulting in software architecture,
+            IT security, automation and data analytics.
+          </p>
+        </div>
+
+        <div class="grid-3">
+          <article class="card">
+            <div class="card-tag">Development</div>
+            <h3 class="card-title">Custom Software Development</h3>
+            <p>
+              From first prototype to production-ready systems, we deliver robust applications that integrate cleanly into your stack.
+            </p>
+            <ul>
+              <li>Web & backend applications</li>
+              <li>Cloud-native services and APIs</li>
+              <li>Integration with existing systems</li>
+            </ul>
+          </article>
+          <article class="card">
+            <div class="card-tag">Licensing</div>
+            <h3 class="card-title">Software Licensing & Products</h3>
+            <p>
+              Use our ready-made software components and platforms with flexible licensing models that match your business.
+            </p>
+            <ul>
+              <li>SaaS, on-prem and hybrid models</li>
+              <li>SDKs and integration support</li>
+              <li>Maintenance & SLAs</li>
+            </ul>
+          </article>
+          <article class="card">
+            <div class="card-tag">Consulting</div>
+            <h3 class="card-title">Consulting & IT Services</h3>
+            <p>
+              Get expert support for technology choices, architecture decisions and security-critical initiatives.
+            </p>
+            <ul>
+              <li>Software architecture & roadmaps</li>
+              <li>IT security reviews & hardening</li>
+              <li>Automation & data use cases</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <!-- Process -->
+      <section id="process">
+        <div class="section-label">Process</div>
+        <div class="section-header">
+          <h2>How we work</h2>
+          <p>
+            A transparent, engineering-driven approach from first conversation to long-term operations.
+          </p>
+        </div>
+
+        <div class="process">
+          <div class="process-steps">
+            <div>
+              <div class="step-num">Step 1</div>
+              <div class="step-title">Discovery</div>
+              <p>
+                We clarify goals, constraints and your existing systems in a focused workshop.
+              </p>
+            </div>
+            <div>
+              <div class="step-num">Step 2</div>
+              <div class="step-title">Architecture & Proposal</div>
+              <p>
+                We design a solution blueprint, choose technologies and define scope, responsibilities and costs.
+              </p>
+            </div>
+            <div>
+              <div class="step-num">Step 3</div>
+              <div class="step-title">Implementation</div>
+              <p>
+                We implement, test and integrate in iterations, with regular check-ins and demos.
+              </p>
+            </div>
+            <div>
+              <div class="step-num">Step 4</div>
+              <div class="step-title">Operate & Evolve</div>
+              <p>
+                We support go-live, maintenance, security updates and continuous improvements.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- About -->
+      <section id="about">
+        <div class="section-label">Company</div>
+        <div class="section-header">
+          <h2>About Byteon GmbH</h2>
+          <p>
+            Byteon GmbH is a Swiss limited liability company based in Zug. Our purpose is the development, production, distribution and licensing
+            of software solutions and digital products, plus consulting in software architecture, IT security, automation and data analytics.
+          </p>
+        </div>
+
+        <div class="about">
+          <div>
+            <p>
+              We are engineers first and consultants second. That means you talk to people who understand your technical context, not just slides.
+              Our work is rooted in clean architecture, security by design and a pragmatic view on what delivers value quickly.
+            </p>
+            <p style="margin-top: 10px;">
+              We collaborate with companies that need reliable, long-term partners for mission-critical software and prefer clear, direct communication.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Contact -->
+      <section id="contact">
+        <div class="section-label">Contact</div>
+        <div class="section-header">
+          <h2>Let’s talk about your project</h2>
+          <p>
+            Share a few details about what you’re working on and we’ll get back to you with next steps and a proposed time for an initial call.
+          </p>
+        </div>
+
+        <div class="contact">
+          <form>
+            <div class="form-row">
+              <div>
+                <label for="name">Name</label>
+                <input id="name" name="name" type="text" placeholder="Your full name" />
+              </div>
+              <div>
+                <label for="company">Company</label>
+                <input id="company" name="company" type="text" placeholder="Your company name" />
+              </div>
+            </div>
+            <div class="form-row">
+              <div>
+                <label for="email">Email</label>
+                <input id="email" name="email" type="email" placeholder="you@example.com" />
+              </div>
+              <div>
+                <label for="phone">Phone (optional)</label>
+                <input id="phone" name="phone" type="tel" placeholder="+41 ..." />
+              </div>
+            </div>
+            <div>
+              <label for="topic">Topic</label>
+              <select id="topic" name="topic">
+                <option>Custom development</option>
+                <option>Software licensing</option>
+                <option>Consulting / architecture</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <div>
+              <label for="message">Message</label>
+              <textarea id="message" name="message" placeholder="Tell us briefly about your project, timeline and goals."></textarea>
+            </div>
+            <div>
+              <button class="btn-primary" type="submit">Send message</button>
+            </div>
+            <div style="font-size: 0.75rem; color: #6b7280; margin-top: 4px;">
+              By sending this form, you agree that Byteon GmbH may contact you regarding your inquiry.
+            </div>
+          </form>
+
+          <div class="contact-info">
+            <div>
+              <strong>Direct contact</strong>
+              <div class="contact-box">
+                <p>
+                  Byteon GmbH<br />
+                  Baarerstrasse 43<br />
+                  6300 Zug<br />
+                  Switzerland
+                </p>
+                <p style="margin-top: 6px;">
+                  Email: <a href="mailto:info@byteon.ch">info@byteon.ch</a><br />
+                  UID: CHE-369.404.627
+                </p>
+              </div>
+            </div>
+            <p style="margin-top: 10px;">
+              Prefer to start with a short call? Let us know your availability and we’ll suggest a time slot.
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <span>© Byteon GmbH, Zug, Switzerland</span>
+      <span>
+        CHE-369.404.627 · <a href="#">Imprint</a> · <a href="#">Privacy Policy</a>
+      </span>
+    </footer>
+  </div>
+</body>
+</html>
